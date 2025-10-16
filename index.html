@@ -36,8 +36,6 @@
 
         // Check winner
         function playRound(humanChoice, computerChoice) {
-            humanChoice = getHumanChoice();
-            computerChoice = getComputerChoice();
 
             // Rock logic
             if (humanChoice === "rock" && computerChoice === "rock") {
@@ -80,14 +78,20 @@
             
         }
 
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
+        // Play the game 5 times.
+        function playGame() {
 
-        playRound(humanSelection, computerSelection);
+            for (let _ = 0; _ < 5; _++) {
+                const humanSelection = getHumanChoice();
+                const computerSelection = getComputerChoice();
 
+                playRound(humanSelection, computerSelection);               
+            }
+            console.log(`Your score: ${humanScore} || Computer score ${computerScore}`);
+        }
 
+        playGame();
 
-        console.log(getComputerChoice());
     </script>
 </body>
 </html>
