@@ -6,6 +6,18 @@
     <title>Document</title>
 </head>
 <body>
+    <div id="button-wrapper">
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissors">Scissors</button>
+    </div>
+
+    <div>
+        <p>Human score: <span id="human-score">0</span></p>
+        <p>Computer score: <span id="computer-score">0</span></p>
+    </div>
+
+
     <script>
         let humanScore = 0;
         let computerScore = 0;
@@ -79,7 +91,7 @@
         }
 
         // Play the game 5 times.
-        function playGame() {
+        /*function playGame() {
 
             for (let _ = 0; _ < 5; _++) {
                 const humanSelection = getHumanChoice();
@@ -90,7 +102,34 @@
             console.log(`Your score: ${humanScore} || Computer score ${computerScore}`);
         }
 
-        playGame();
+        playGame();*/
+
+        const buttons = document.querySelector("#button-wrapper");
+
+        buttons.addEventListener('click', (event) => {
+            let target = event.target;
+
+            switch(target.id) {
+                case 'rock':
+                    playRound('rock', getComputerChoice());
+                    break;
+                case 'paper':
+                    playRound('paper', getComputerChoice());
+                    break;
+                case 'scissors':
+                    playRound('scissors', getComputerChoice());
+                    break;
+            }
+
+            document.getElementById('human-score').textContent = humanScore;
+            document.getElementById('computer-score').textContent = computerScore;
+
+            if (humanScore === 5) alert("You win! :)");
+            if (computerScore === 5) alert("You lose! :(");
+        })
+
+
+
 
     </script>
 </body>
